@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f1df" />
+    <title>The repository weigh-in · Pico demos</title>
+    <link rel="icon" type="image/svg+xml" href="../favicons/git.svg" />
+    <script type="module" crossorigin src="../assets/directorySizes-BWWSKRvU.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/modulepreload-polyfill-DaKOjhqt.js">
+    <link rel="modulepreload" crossorigin href="../assets/page-D0lN1Gvb.js">
+    <link rel="stylesheet" crossorigin href="../assets/page-DNtJeuP2.css">
+    <link rel="stylesheet" crossorigin href="../assets/directorySizes-Is6HGGBb.css">
+  <link rel="canonical" href="https://i2.isograph.dev/pico/demos/play/directory-sizes/">
+<meta name="description" content="Put a Git repository on the scale. Replay real commits and see how quickly each library updates folder sizes as files grow, shrink, or move.">
+<meta property="og:title" content="The repository weigh-in">
+<meta property="og:description" content="Put a Git repository on the scale. Replay real commits and see how quickly each library updates folder sizes as files grow, shrink, or move.">
+<meta property="og:site_name" content="Isograph">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://i2.isograph.dev/pico/demos/play/directory-sizes/">
+<meta property="og:image" content="https://i2.isograph.dev/img/pico-demos/directory-sizes.jpg">
+<meta property="og:image:alt" content="Pigeons weigh a stack of folders on a scale.">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="400">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@isographlabs">
+<meta name="twitter:image:alt" content="Pigeons weigh a stack of folders on a scale.">
+<meta name="twitter:image" content="https://i2.isograph.dev/img/pico-demos/directory-sizes.jpg">
+</head>
+  <body class="weigh-in">
+    <header>
+      <a class="brand" href="https://isograph.dev/pico/demos/">Pico <span>/</span> Demos</a>
+      <a href="https://isograph.dev/pico/demos/">All demos</a>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <h1>The repository weigh-in</h1>
+          <p>The pigeon at the scale weighs every file in the repository. Your lockfile has asked for a second opinion.</p>
+        </div>
+        <img src="../assets/repository-scale-DNyoNQwl.webp" alt="Two postal pigeons weigh a stack of file folders on a brass scale." />
+      </section>
+      <form>
+        <div class="selectors">
+          <label>Repository<select name="size">
+            <option value="0">Isograph</option><option value="1">TanStack Router</option>
+            <option value="2">ripgrep</option><option value="3">Serde</option>
+            <option value="4">Vue Core</option><option value="5">Svelte</option>
+          </select></label>
+          <label>History window<select name="revisions">
+            <option value="16">16 revision changes</option><option value="32">32 revision changes</option>
+            <option value="0" selected>Full history window</option>
+          </select></label>
+        </div>
+        <fieldset><legend>Which files go on the scale?</legend>
+          <div class="filters"><label><input type="checkbox" name="fileType" value="Rust" checked /><span>Rust</span></label>
+<label><input type="checkbox" name="fileType" value="JavaScript" checked /><span>JavaScript</span></label>
+<label><input type="checkbox" name="fileType" value="TypeScript" checked /><span>TypeScript</span></label>
+<label><input type="checkbox" name="fileType" value="Svelte" checked /><span>Svelte</span></label>
+<label><input type="checkbox" name="fileType" value="Vue" checked /><span>Vue</span></label>
+<label><input type="checkbox" name="fileType" value="CSS" checked /><span>CSS</span></label>
+<label><input type="checkbox" name="fileType" value="HTML" checked /><span>HTML</span></label>
+<label><input type="checkbox" name="fileType" value="Markdown" checked /><span>Markdown</span></label>
+<label><input type="checkbox" name="fileType" value="JSON" checked /><span>JSON</span></label>
+<label><input type="checkbox" name="fileType" value="TOML" checked /><span>TOML</span></label>
+<label><input type="checkbox" name="fileType" value="YAML" checked /><span>YAML</span></label>
+<label><input type="checkbox" name="fileType" value="Other" checked /><span>Other</span></label></div>
+          <div class="filter-actions"><button type="button" data-select-types="all">Select all</button><button type="button" data-select-types="none">Clear selection</button></div>
+        </fieldset>
+        <div class="ticket">
+          <div id="snapshots" hidden>
+            <div id="first-snapshot"><span>First commit <a></a></span><strong></strong><small></small></div>
+            <div id="last-snapshot"><span>Last commit <a></a></span><strong></strong><small></small></div>
+          </div>
+          <p id="history-caption">Loading commit history…</p>
+        </div>
+        <button id="benchmark" type="submit" disabled>Benchmark all libraries</button>
+      </form>
+      <div class="progress"><progress id="progress" aria-label="Benchmark progress" value="0"></progress><p id="status" role="status"></p></div>
+      <div class="results">
+        <table aria-label="Verified revision throughput on this device">
+          <thead><tr><th scope="col">Library and strategy</th><th scope="col">Revisions / second (median)</th></tr></thead><tbody></tbody>
+        </table>
+      </div>
+      <section class="explanation">
+        <h2>How the weigh-in works</h2>
+        <p>Each directory stores the total size of its files and subdirectories. When a file gains 20 bytes, every directory above it gains 20 bytes. Moving a file between directories changes which totals include it.</p>
+        <p>Each library replays the same Git history forwards and backwards. The benchmark checks the root directory’s total against Git at every revision before timing the replay. The table ranks the libraries by revisions processed per second. Expand a library to see its strategies.</p>
+        <a href="https://github.com/rbalicki2/pico-js-visualizer/tree/main/benchmarks/directory-sizes">Benchmark source and Git revisions</a>
+      </section>
+    </main>
+  </body>
+</html>
