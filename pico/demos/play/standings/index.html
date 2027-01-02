@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f1e8" />
+    <title>Premier League standings · Pico demos</title>
+    <link rel="icon" type="image/svg+xml" href="../favicons/premier-league.svg" />
+    <script type="module" crossorigin src="../assets/standings-D-zgg1uD.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/modulepreload-polyfill-DaKOjhqt.js">
+    <link rel="modulepreload" crossorigin href="../assets/dist-CJLqw4Pb.js">
+    <link rel="modulepreload" crossorigin href="../assets/signals-core.module-seXF3MiU.js">
+    <link rel="modulepreload" crossorigin href="../assets/core-B6h2jBBu.js">
+    <link rel="modulepreload" crossorigin href="../assets/page-D0lN1Gvb.js">
+    <link rel="stylesheet" crossorigin href="../assets/page-DNtJeuP2.css">
+    <link rel="stylesheet" crossorigin href="../assets/standings-RnUBfrpA.css">
+  <link rel="canonical" href="https://i2.isograph.dev/pico/demos/play/standings/">
+<meta name="description" content="Feed a season’s scores into the results teleprinter, one match at a time. Each library updates the clubs’ records and ranks the league again.">
+<meta property="og:title" content="Premier League standings">
+<meta property="og:description" content="Feed a season’s scores into the results teleprinter, one match at a time. Each library updates the clubs’ records and ranks the league again.">
+<meta property="og:site_name" content="Isograph">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://i2.isograph.dev/pico/demos/play/standings/">
+<meta property="og:image" content="https://i2.isograph.dev/img/pico-demos/standings.jpg">
+<meta property="og:image:alt" content="A Premier League table between illustrations of footballers.">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="400">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@isographlabs">
+<meta name="twitter:image:alt" content="A Premier League table between illustrations of footballers.">
+<meta name="twitter:image" content="https://i2.isograph.dev/img/pico-demos/standings.jpg">
+</head>
+  <body class="match-programme">
+    <header>
+      <a class="brand" href="https://isograph.dev/pico/demos/">Pico <span>/</span> Demos</a>
+      <a href="https://isograph.dev/pico/demos/">All demos</a>
+    </header>
+    <main>
+      <h1>Premier League standings</h1>
+      <p>The final scores are coming in. Two clubs have played football. Eighteen more would like to know what that means for them.</p>
+      <p>Reveal the results in fixture order. Each score updates two clubs’ totals and the league ranks all twenty again.</p>
+      <form>
+        <fieldset><legend>Season</legend>
+          <label><input type="radio" name="size" value="0" checked /><span>2023–24</span></label>
+          <label><input type="radio" name="size" value="1" /><span>2024–25</span></label>
+        </fieldset>
+        <fieldset><legend>Ranked rows</legend>
+          <label><input type="radio" name="queries" value="1" /><span>1</span></label>
+          <label><input type="radio" name="queries" value="4" checked /><span>4</span></label>
+          <label><input type="radio" name="queries" value="16" /><span>16</span></label>
+        </fieldset>
+        <button id="benchmark" type="submit">Benchmark for all</button>
+      </form>
+      <section class="standings-preview" aria-labelledby="replay-title">
+        <h2 id="replay-title">The results teleprinter</h2>
+        <div class="replay-controls">
+          <button id="next-match" type="button">Print next result</button>
+          <button id="restart-season" type="button">Rewind season</button>
+        </div>
+        <p id="match-result" role="status"></p>
+        <div class="results">
+          <table aria-label="Current standings">
+            <thead><tr><th scope="col">Rank</th><th scope="col">Club</th><th scope="col"><abbr title="Played">P</abbr></th><th scope="col"><abbr title="Points">Pts</abbr></th><th scope="col"><abbr title="Goal difference">GD</abbr></th><th scope="col"><abbr title="Goals scored">GF</abbr></th></tr></thead>
+            <tbody id="standings-rows"></tbody>
+          </table>
+        </div>
+      </section>
+      <p><strong>What gets timed?</strong> Each library processes all 380 results. After every match it reads the clubs and totals in the top 1, 4 or 16 rows. The score counts results processed per second.</p>
+      <p>The table breaks ties by goal difference, goals scored and then club name. It uses on-pitch scores and omits points deductions and end-of-season tie procedures.</p>
+      <p><a id="match-source" href="https://www.football-data.co.uk/mmz4281/2324/E0.csv">Match data</a> · <a href="https://github.com/rbalicki2/pico-js-visualizer/tree/main/benchmarks/standings">Benchmark source and reproduction instructions</a></p>
+      <div class="progress">
+        <progress id="progress" aria-label="Benchmark progress" value="0"></progress>
+        <p id="status" role="status">Ready to benchmark.</p>
+      </div>
+      <div class="results">
+        <table aria-label="Verified standings throughput on this device">
+          <thead><tr><th scope="col">Implementation and strategy</th><th scope="col">Results / second (median)</th></tr></thead>
+          <tbody id="benchmark-results"></tbody>
+        </table>
+      </div>
+    </main>
+  </body>
+</html>

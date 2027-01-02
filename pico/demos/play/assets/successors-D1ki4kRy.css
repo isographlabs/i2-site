@@ -1,0 +1,58 @@
+.relay {
+  --accent: #734025;
+  --surface: #fffdf6;
+  --border: #d7c9a8;
+  color: #30291f;
+  background: #f4eddb;
+}
+.relay header {
+  width: min(1240px, 100%);
+  border: 0;
+}
+.relay main {
+  width: min(1240px, 100%);
+  padding: 0 0 48px;
+}
+.relay-hero {
+  display: grid;
+  align-items: center;
+  justify-items: end;
+  padding: clamp(16px, 4vw, 52px);
+  min-height: clamp(310px, 32vw, 400px);
+  background: #bcdde4 url("./hot-potato-relay-BEmIMN6k.webp") center center / cover no-repeat;
+}
+.relay-intro,
+.relay-benchmark {
+  background: var(--surface);
+  border: 1px solid var(--border);
+}
+.relay-intro {
+  width: min(430px, 44%);
+  padding: clamp(18px, 2.6vw, 34px);
+}
+.relay h1 { font-size: clamp(35px, 4vw, 44px); font-weight: 650; color: #4e291f; }
+.relay-intro p {
+  margin: 14px 0 0;
+  color: #453927;
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+}
+.relay-benchmark {
+  width: min(880px, calc(100% - 32px));
+  margin: 22px auto 0;
+  padding: clamp(16px, 3vw, 32px);
+}
+.relay-benchmark p { max-width: 78ch; }
+.relay-benchmark form { background: #faf4e3; }
+.relay-benchmark thead { background: #ede5cf; }
+.relay-benchmark .relay-source { margin: 14px 0 0; font-size: .85rem; }
+@media (max-width: 620px) {
+  .relay-hero {
+    display: block;
+    min-height: 0;
+    padding: clamp(148px, 38vw, 222px) 0 0;
+    background-size: auto clamp(148px, 38vw, 222px);
+    background-position: 18% top;
+  }
+  .relay-intro { width: 100%; padding: 18px 16px; border-inline: 0; }
+  .relay-benchmark { width: calc(100% - 16px); margin-top: 12px; }
+}

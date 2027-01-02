@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/><meta name="theme-color" content="#f2f1e8"/><title>How drivers choose a route · Traffic control</title><link rel="icon" type="image/svg+xml" href="../../favicons/traffic.svg" />  <script type="module" crossorigin src="../../assets/routing-CXLynX4N.js"></script>
+  <link rel="modulepreload" crossorigin href="../../assets/modulepreload-polyfill-DaKOjhqt.js">
+  <link rel="modulepreload" crossorigin href="../../assets/preload-helper-CQrtv1eE.js">
+  <link rel="modulepreload" crossorigin href="../../assets/dist-CJLqw4Pb.js">
+  <link rel="modulepreload" crossorigin href="../../assets/signals-core.module-seXF3MiU.js">
+  <link rel="modulepreload" crossorigin href="../../assets/routing-BA0Ra92V.js">
+  <link rel="stylesheet" crossorigin href="../../assets/routing-IkkeNJun.css">
+<link rel="canonical" href="https://i2.isograph.dev/pico/demos/play/traffic/routing/">
+<meta name="description" content="Adjust road travel times and watch how drivers choose their next turn and share route searches in the traffic control demo.">
+<meta property="og:title" content="How drivers choose a route">
+<meta property="og:description" content="Adjust road travel times and watch how drivers choose their next turn and share route searches in the traffic control demo.">
+<meta property="og:site_name" content="Isograph">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://i2.isograph.dev/pico/demos/play/traffic/routing/">
+<meta property="og:image" content="https://i2.isograph.dev/img/pico-demos/traffic.jpg">
+<meta property="og:image:alt" content="A street map of Königsberg with traffic on the seven bridges.">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="400">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@isographlabs">
+<meta name="twitter:image:alt" content="A street map of Königsberg with traffic on the seven bridges.">
+<meta name="twitter:image" content="https://i2.isograph.dev/img/pico-demos/traffic.jpg">
+</head>
+<body>
+<header><a class="brand" href="https://isograph.dev/pico/demos/">Pico <span>/</span> Demos</a><nav aria-label="Demos"><a href="../">Back to traffic control</a></nav></header>
+<main class="guide">
+<h1>How drivers choose a route</h1>
+<p class="lead">Drivers heading to the same destination share one route search. Drivers at the same intersection heading to that destination also share their next turn.</p>
+<section aria-labelledby="path-title">
+<h2 id="path-title">Finding the quickest path</h2>
+<p>Each open road has a positive travel time. Congestion can make a short road slower than a long one. A closed road has infinite cost. If a driver can leave A only through B or C, the quickest time to D is</p>
+<pre aria-label="Shortest travel time from A to D"><code>best(A, D) = min(
+  cost(A, B) + best(B, D),
+  cost(A, C) + best(C, D)
+)</code></pre>
+<div class="experiment">
+<section class="network" aria-label="Four-intersection map">
+<svg viewBox="0 0 360 220" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Two routes from A to D</title><desc id="svg-desc">The upper route passes through B. The lower route passes through C. Labels show travel times in minutes.</desc>
+  <g class="ways"><path id="way-ab" d="M45 110L180 38"/><path id="way-bd" d="M180 38L315 110"/><path id="way-ac" d="M45 110L180 182"/><path id="way-cd" d="M180 182L315 110"/></g>
+  <g class="weights" text-anchor="middle"><text x="105" y="64">3 min</text><text x="257" y="64">3 min</text><text x="105" y="167">2 min</text><text id="cd-label" x="255" y="167">6 min</text></g>
+  <g class="stops" text-anchor="middle"><g transform="translate(45 110)"><circle r="17"/><text>A</text></g><g transform="translate(180 38)"><circle r="17"/><text>B</text></g><g transform="translate(180 182)"><circle r="17"/><text>C</text></g><g transform="translate(315 110)"><circle r="17"/><text>D</text></g></g>
+</svg>
+<p id="route" class="route"></p>
+</section>
+<div class="adjust">
+<fieldset><legend>Travel time on C–D</legend><div class="rates">
+<label><input type="radio" name="cost" value="6" checked/>6 min</label><label><input type="radio" name="cost" value="5"/>5 min</label><label><input type="radio" name="cost" value="2"/>2 min</label><label><input type="radio" name="cost" value="Infinity"/>Closed</label></div></fieldset>
+<p id="calculation"></p><p class="hint">Try 5 minutes, then 2. Both changes trigger a search. Only one changes the first turn.</p>
+</div>
+</div>
+<p>The game runs Dijkstra’s algorithm backward from D. The trip from D to itself costs zero. From each intersection, the search follows roads that drivers can take to enter that intersection. A one-way road from B to D lets the search work backward from D to B.</p>
+<p>With C–D at 6 minutes, the search starts with B at 3 minutes and C at 6. It examines B first. Going from A through B costs 6 minutes, so A joins the queue at 6. No remaining intersection has a shorter time. The search can answer the driver at A with A–B. If C–D falls to 2 minutes, going through C takes only 4 minutes, so the answer changes to A–C.</p>
+<p>One search serves every origin whose destination is D. It keeps the shortest times and first turns it has already established, along with the intersections still waiting in its priority queue. If a driver at another origin needs a turn toward D, the search either returns an established turn or continues until it can answer.</p>
+</section>
+<section aria-labelledby="signals-title">
+<h2 id="signals-title">Which changes reach a driver?</h2>
+<p>Both drivers below are at A and need to reach D. They subscribe to the same A–D turn. A third driver starting at B would use the same search for D and subscribe to a different turn, B–D.</p>
+<div class="driver-box"><fieldset><legend>Drivers needing A → D</legend><label><input id="driver-0" type="checkbox" checked/>Driver 1</label><label><input id="driver-1" type="checkbox" checked/>Driver 2</label></fieldset>
+<dl><div><dt>Active origin–destination pairs</dt><dd id="entries">1</dd></div><div><dt>Searches on last change</dt><dd id="searches">0</dd></div><div><dt>Turn deliveries on last action</dt><dd id="notified">0</dd></div></dl>
+<p id="activity" aria-live="polite" aria-atomic="true"></p></div>
+<p>The search records when it first inspected each road and when it established each requested turn. If a changed road was first inspected after all the turns still in use were established, those answers remain valid. Otherwise the game rebuilds that destination’s search once for the changed roads and answers all its active origins. A closed road counts as inspected: reopening C–D could change the fastest trip from A.</p>
+<p>For each origin–destination pair in use, Pico stores the first road in a source. One derived node reads that source. Each driver retains that same node with a callback that writes the driver’s next turn. If C–D drops from 6 minutes to 5, the search runs again, A–B still wins, and neither callback runs. At 2 minutes the best turn changes to A–C and both callbacks run.</p>
+<p>Uncheck one driver. The other keeps the A–D turn and the search for D alive. Unchecking both releases both subscriptions, removes the turn and discards the search because no other driver needs D. With both drivers unchecked, change C–D. There is no search or delivery. Checking a driver acquires a new turn and delivers its current value immediately.</p>
+<p>In the game, a driver reaching a new intersection releases the previous subscription and subscribes to the turn for the new origin and destination. A driver partway down a road only changes position. If no open path reaches the destination, the driver waits at the intersection until a road reopens.</p>
+<p class="back"><a href="../">Return to traffic control</a></p>
+</section>
+</main></body></html>

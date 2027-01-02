@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f1e8" />
+    <link rel="icon" type="image/svg+xml" href="../favicons/successors.svg" />
+    <title>Hot Potato Relay · Pico demos</title>
+    <script type="module" crossorigin src="../assets/successors-dkz_YV52.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/modulepreload-polyfill-DaKOjhqt.js">
+    <link rel="modulepreload" crossorigin href="../assets/page-D0lN1Gvb.js">
+    <link rel="stylesheet" crossorigin href="../assets/page-DNtJeuP2.css">
+    <link rel="stylesheet" crossorigin href="../assets/successors-D1ki4kRy.css">
+  <link rel="canonical" href="https://i2.isograph.dev/pico/demos/play/successors/">
+<meta name="description" content="Everyone passes the potato to one person. Change who passes to whom and see how quickly each library finds who holds it after a given number of passes.">
+<meta property="og:title" content="Hot Potato Relay">
+<meta property="og:description" content="Everyone passes the potato to one person. Change who passes to whom and see how quickly each library finds who holds it after a given number of passes.">
+<meta property="og:site_name" content="Isograph">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://i2.isograph.dev/pico/demos/play/successors/">
+<meta property="og:image" content="https://i2.isograph.dev/img/pico-demos/successors.jpg">
+<meta property="og:image:alt" content="Two runners pass a steaming potato in the Hot Potato Relay.">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="400">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@isographlabs">
+<meta name="twitter:image:alt" content="Two runners pass a steaming potato in the Hot Potato Relay.">
+<meta name="twitter:image" content="https://i2.isograph.dev/img/pico-demos/successors.jpg">
+</head>
+  <body class="relay">
+    <header>
+      <a class="brand" href="https://isograph.dev/pico/demos/">Pico <span>/</span> Demos</a>
+      <a href="https://isograph.dev/pico/demos/">All demos</a>
+    </header>
+    <main>
+      <div class="relay-hero">
+        <div class="relay-intro">
+          <h1>Hot Potato Relay</h1>
+          <p>Figuring out who holds the potato after <var>k</var> passes is a kth-successor query. Each player has picked exactly one person to pass it to.</p>
+        </div>
+      </div>
+      <section class="relay-benchmark" aria-label="Benchmark">
+        <p>Each player is a vertex with one outgoing arrow. If Chip passes to Maris and Maris passes to Russet, two passes from Chip end at Russet. If Maris picks Chip instead, the same two passes bring the potato right back to Chip.</p>
+        <p>The benchmark assigns new targets to randomly chosen arrows, then repeats the same queries. A cached path can be reused if its arrows stayed the same. The score counts completed rounds per second.</p>
+        <form class="successor-controls">
+          <div>
+            <label for="size">Vertices</label>
+            <output for="size" aria-live="off">3,072</output>
+            <input type="range" id="size" name="size" min="512" max="8192" step="1" value="3072" />
+          </div>
+          <div>
+            <label for="updates">Arrow assignments per round</label>
+            <output for="updates" aria-live="off">1</output>
+            <input type="range" id="updates" name="updates" min="1" max="8" step="1" value="1" />
+          </div>
+          <div>
+            <label for="queries">Queries per round</label>
+            <output for="queries" aria-live="off">8</output>
+            <input type="range" id="queries" name="queries" min="2" max="16" step="1" value="8" />
+          </div>
+          <div>
+            <label for="maxSteps">Maximum steps per query</label>
+            <output for="maxSteps" aria-live="off">3,072</output>
+            <input type="range" id="maxSteps" name="maxSteps" min="16" max="3072" step="1" value="3072" />
+          </div>
+          <div>
+            <label for="seed-range">Seed</label>
+            <output for="seed-range" aria-live="off">12,007</output>
+            <input type="range" id="seed-range" min="0" max="4294967295" step="1" value="12007" />
+          </div>
+          <label for="seed">Exact seed <input type="number" id="seed" min="0" max="4294967295" step="1" value="12007" required /></label>
+          <button id="benchmark" type="submit">Benchmark for all</button>
+        </form>
+        <div class="progress">
+          <progress id="progress" aria-label="Benchmark progress" value="0"></progress>
+          <p id="status" role="status">Ready to benchmark.</p>
+        </div>
+        <div class="results">
+          <table aria-label="Verified query throughput on this device">
+            <thead><tr><th scope="col">Implementation and strategy</th><th scope="col">Rounds / second (median)</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="relay-source"><a href="https://github.com/rbalicki2/pico-js-visualizer/tree/main/benchmarks/standard-successor">Benchmark source and reproduction instructions</a></p>
+      </section>
+    </main>
+  </body>
+</html>

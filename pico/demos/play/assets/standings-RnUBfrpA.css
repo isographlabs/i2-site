@@ -1,0 +1,56 @@
+.standings-preview { margin-block: 24px; }
+.standings-preview h2 { font: 500 27px/1.1 Georgia, serif; margin: 0 0 12px; }
+.standings-preview .replay-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+#match-result { min-height: 1.5em; margin-bottom: 8px; }
+#restart-season { background: #f7faf3; color: #315e4f; }
+.standings-preview table { table-layout: fixed; }
+.standings-preview th + th, .standings-preview th:first-child { width: 3.2rem; }
+.standings-preview th:nth-child(2) { width: auto; }
+.standings-preview thead th:nth-child(n+3) { text-align: right; }
+.standings-preview abbr { text-decoration: none; }
+
+.match-programme {
+  --surface: #fffdf5;
+  --accent: #245444;
+  --border: #c4c4af;
+  min-height: 100vh;
+  padding: clamp(12px, 2.8vw, 44px) 16px;
+  background: #526941 url('./standings-pitch-MPmmqcK4.webp') center center / cover no-repeat fixed;
+}
+.match-programme > header,
+.match-programme > main {
+  position: relative;
+  width: min(740px, 100%);
+  background-color: #fffdf5;
+  border-inline: 1px solid #bac0a8;
+}
+.match-programme > header {
+  border-block: 4px solid var(--accent);
+  border-bottom-width: 1px;
+}
+.match-programme > main { border-bottom: 4px solid var(--accent); }
+.match-programme h1 { font-weight: 700; color: #213b33; }
+.match-programme .standings-preview { margin-block: 26px; }
+.match-programme #match-result {
+  margin-block: 12px;
+  padding: 10px 14px;
+  border-block: 1px dashed #aeb399;
+  color: #25362b;
+  background: #f4efd9;
+  font: 600 .91rem/1.5 'Courier New', monospace;
+}
+
+@media (max-width: 800px) {
+  .match-programme {
+    padding: clamp(65px, 19vw, 124px) 8px 12px;
+    background-position: center top;
+    background-size: 100% auto;
+    background-attachment: scroll;
+  }
+  .match-programme > header, .match-programme > main { padding-inline: clamp(12px, 3.5vw, 24px); }
+  .match-programme .standings-preview th,
+  .match-programme .standings-preview td { padding-inline: 5px; }
+  .match-programme .standings-preview th + th,
+  .match-programme .standings-preview th:first-child { width: 2.4rem; }
+  .match-programme .standings-preview th:nth-child(2) { width: auto; }
+}

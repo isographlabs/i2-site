@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f2f1e8" />
+    <title>Traffic control · Pico demos</title>
+    <link rel="icon" type="image/svg+xml" href="../favicons/traffic.svg" />
+    <script type="module" crossorigin src="../assets/traffic-C_Fhy-yi.js"></script>
+    <link rel="modulepreload" crossorigin href="../assets/modulepreload-polyfill-DaKOjhqt.js">
+    <link rel="modulepreload" crossorigin href="../assets/preload-helper-CQrtv1eE.js">
+    <link rel="modulepreload" crossorigin href="../assets/dist-CJLqw4Pb.js">
+    <link rel="modulepreload" crossorigin href="../assets/signals-core.module-seXF3MiU.js">
+    <link rel="modulepreload" crossorigin href="../assets/routing-BA0Ra92V.js">
+    <link rel="stylesheet" crossorigin href="../assets/traffic-CbAk1pgR.css">
+  <link rel="canonical" href="https://i2.isograph.dev/pico/demos/play/traffic/">
+<meta name="description" content="Close a bridge in Königsberg and watch drivers find another way across the river. Switch libraries to compare frame rates.">
+<meta property="og:title" content="Traffic control">
+<meta property="og:description" content="Close a bridge in Königsberg and watch drivers find another way across the river. Switch libraries to compare frame rates.">
+<meta property="og:site_name" content="Isograph">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://i2.isograph.dev/pico/demos/play/traffic/">
+<meta property="og:image" content="https://i2.isograph.dev/img/pico-demos/traffic.jpg">
+<meta property="og:image:alt" content="A street map of Königsberg with traffic on the seven bridges.">
+<meta property="og:image:width" content="800">
+<meta property="og:image:height" content="400">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@isographlabs">
+<meta name="twitter:image:alt" content="A street map of Königsberg with traffic on the seven bridges.">
+<meta name="twitter:image" content="https://i2.isograph.dev/img/pico-demos/traffic.jpg">
+</head>
+  <body class="spectrum spectrum--medium spectrum--light">
+    <header>
+      <a href="https://isograph.dev/pico/demos/" class="brand">Pico <span>/</span> Demos</a>
+      <nav aria-label="Demos">
+        <a href="../">Graph inspector</a>
+        <a href="./" aria-current="page">Traffic control</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <p class="eyebrow" id="city-name">Königsberg on the Pregel</p>
+          <h1>Traffic control</h1>
+          <p><span id="city-intro">
+            Königsberg has seven bridges. The Department of Traffic Cones has put you in charge of all seven. Click a road to close or reopen it and watch the drivers find a way around.</span> <a href="./routing/">How drivers choose a route</a>
+          </p>
+        </div>
+        <div class="score">
+          <div><span class="score-label">Frames per second</span><strong id="fps">—</strong></div>
+          <div><span class="score-label">Simulation time / tick</span><strong id="tick-time">—</strong></div>
+          <label>Signals library<span class="picker-control"><select class="spectrum-Picker" id="library"></select></span></label>
+          <small>Mean time to update roads, routes and drivers over the last second. FPS includes drawing.</small>
+        </div>
+      </section>
+      <section class="workspace">
+        <div class="map-panel">
+          <div class="map-heading">
+            <h2 id="map-heading">The seven bridges</h2>
+            <button id="pause" type="button">Pause</button
+            ><button id="step" type="button">Step</button>
+          </div>
+          <canvas
+            id="traffic"
+            width="1024"
+            height="640"
+            role="img"
+            aria-label="The seven bridges of Königsberg across the Pregel, with moving cars on the two islands and both banks. Use the road selector and button alongside the map to open or close roads."
+          ></canvas>
+          <p class="map-credit" id="schematic-note" hidden>Schematic map. Junctions are condensed, and traffic is simulated.</p>
+          <p class="map-credit" id="osm-credit" hidden>Map data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> · <a href="https://opendatacommons.org/licenses/odbl/1-0/">ODbL 1.0</a> · <a id="street-data" download>Download street data</a></p>
+          <div class="legend">
+            <span><i class="car"></i>Car</span
+            ><span>Faster <i class="speed-scale"></i> Slower</span
+            ><span><i class="shut"></i>Closed road</span>
+          </div>
+        </div>
+        <aside>
+          <section>
+            <h2>Department of Traffic Cones</h2>
+            <p id="replay-status" hidden></p>
+            <label for="road">Road segment</label
+            ><span class="picker-control"><select class="spectrum-Picker" id="road"></select></span><button id="toggle-road" class="action" type="button">
+              Close road
+            </button>
+            <p id="notice" aria-live="polite">
+              Permit conditions: drivers already on a closed road may finish crossing. Yes, even the clown car.
+            </p>
+            <fieldset class="construction">
+              <legend>Construction rates</legend>
+              <label for="closures">Closures <output id="closures-value" for="closures">0.25</output></label>
+              <input id="closures" type="range" min="0" max="4" step="0.05" value="0.25" />
+              <small>per open road per minute</small>
+              <label for="reopenings">Reopenings <output id="reopenings-value" for="reopenings">1.00</output></label>
+              <input id="reopenings" type="range" min="0" max="4" step="0.05" value="1" />
+              <small>per closed road per minute</small>
+              <p id="construction-summary"></p>
+            </fieldset>
+          </section>
+        </aside>
+      </section>
+      <section class="settings">
+        <label>Simulation<span class="picker-control"><select class="spectrum-Picker" id="replay">
+          <option value="0">City clock · real time</option>
+          <option value="city-1">City time lapse · 1 tick/frame</option>
+          <option value="city-4">City time lapse · 4 ticks/frame</option>
+          <option value="city-8">City time lapse · 8 ticks/frame</option>
+          <option value="1">Stress replay · 1 report/frame</option>
+          <option selected value="4">Stress replay · 4 reports/frame</option>
+          <option value="8">Stress replay · 8 reports/frame</option>
+        </select></span></label>
+        <label id="trip-control" hidden>Destinations<span class="picker-control"><select class="spectrum-Picker" id="trips"></select></span></label>
+        <label>City (starts a new game)<span class="picker-control"><select class="spectrum-Picker" id="city"></select></span></label>
+        <label
+          >Cars<span class="picker-control"><select class="spectrum-Picker" id="cars">
+            <option value="100">100</option>
+            <option value="1000">1,000</option>
+            <option value="10000">10,000</option>
+            <option value="25000">25,000</option>
+            <option value="50000">50,000</option>
+            <option selected value="100000">100,000</option>
+            <option value="250000">250,000</option>
+            <option value="500000">500,000</option>
+            <option value="1000000">1,000,000</option>
+            <option value="2000000">2,000,000</option>
+          </select></span></label
+        ><label
+          >Seed<input
+            id="seed"
+            type="number"
+            min="0"
+            max="4294967295"
+            value="42" /></label
+        ><button id="reset" type="button">Reset city</button>
+      </section>
+      <details>
+        <summary>About the map and routing</summary>
+        <p>City clock runs at 30 driving ticks per second. City time lapse advances a fixed number of driving ticks before drawing each frame. Both use the construction rates you choose. FPS counts frames that show a new simulation state. The optional stress replay rotates closures and reopenings across the busiest crossings or streets. Each report advances traffic by one tick. Replay speed sets how many reports the city processes before drawing every car. Reset City repeats the replay from the selected seed.</p>
+        <p id="historical-note">This street map follows the seven historical bridge connections. Five bridges meet on Kneiphof, the cathedral island. Lomse and the two riverbanks each have three. The streets and traffic are simulated. <a href="https://web.mit.edu/blossoms/sites/default/files/video/download/nigmatulina-handouts.pdf">Historical map and graph (MIT BLOSSOMS)</a></p>
+        <p>
+          Each intersection admits a limited number of cars per second. Cars
+          wait in arrival order for space on their chosen road. Busy roads take
+          longer to travel. Every second the route planner checks traffic
+          levels. Opening or closing a road updates routes immediately. Drivers whose destinations become unreachable wait at the next intersection until a route opens.
+        </p>
+        <p>
+          Drivers heading to the same destination share a reverse Dijkstra search. Drivers at the same intersection going to that destination subscribe to the same next turn. A road closure or reopening rebuilds only destination searches whose active turns could depend on that road. Drivers receive updates when their next road changes. A fixed seed repeats the same
+          trips and road events when the same actions occur at the same tick.
+        </p>
+        <p>
+          Simulation time per tick includes road events, route searches, signal updates, driver movement and queues. Each second the timer divides the time spent advancing traffic by the number of completed ticks. A manual step shows the time for that tick. Drawing and waiting for the next frame are outside this timer.
+        </p>
+      </details>
+    </main>
+  </body>
+</html>
